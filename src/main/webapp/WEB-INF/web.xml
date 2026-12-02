@@ -26,6 +26,11 @@
         <servlet-class>org.example.email.EmailListServlet</servlet-class>
     </servlet>
 
+    <servlet>
+        <servlet-name>ProductsServlet</servlet-name>
+        <servlet-class>org.example.data.ProductsServlet</servlet-class>
+    </servlet>
+
     <servlet-mapping>
         <servlet-name>CartServlet</servlet-name>
         <url-pattern>/cart</url-pattern>
@@ -41,12 +46,17 @@
         <url-pattern>/emailList</url-pattern>
     </servlet-mapping>
 
+    <servlet-mapping>
+        <servlet-name>ProductsServlet</servlet-name>
+        <url-pattern>/loadProducts</url-pattern>
+    </servlet-mapping>
+
     <session-config>
         <session-timeout>30</session-timeout>
     </session-config>
 
     <welcome-file-list>
-        <welcome-file>index.jsp</welcome-file>
+        <welcome-file>loadProducts</welcome-file>
     </welcome-file-list>
 
     <jsp-config>

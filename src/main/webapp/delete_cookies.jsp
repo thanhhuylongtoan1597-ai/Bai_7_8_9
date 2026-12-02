@@ -1,3 +1,4 @@
+
 <%@ page contentType="text/html;charset=UTF-8" %>
 
 <%@ include file="includes/header.jsp" %>
@@ -15,7 +16,7 @@
 </p>
 
 <p>
-    <a href="${pageContext.request.contextPath}/index.jsp">
+    <a href="${pageContext.request.contextPath}/loadProducts">
         Return to Albums
     </a>
 </p>

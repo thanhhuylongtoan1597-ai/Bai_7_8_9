@@ -1,7 +1,15 @@
+
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
 <%@ include file="includes/header.jsp" %>
+
+<c:if test="${cookie.firstName != null}">
+    <p>
+        Welcome back,
+        <c:out value="${requestScope.welcomeName}"/>!
+    </p>
+</c:if>
 
 <c:if test="${not empty cookie.userEmail.value}">
     <p>User Email: <c:out value="${cookie.userEmail.value}"/></p>
@@ -17,73 +25,41 @@
         <th>Download</th>
     </tr>
 
-    <tr>
-        <td>86 (the band) - True Life Songs and Pictures</td>
-        <td>$14.95</td>
-        <td>
-            <a class="btn"
-               href="cart?action=cart&amp;productCode=86%20(the%20band)">
-                Add To Cart
-            </a>
-        </td>
-        <td>
-            <a class="btn"
-               href="download?action=checkUser&amp;productCode=86%20(the%20band)">
-                Download
-            </a>
-        </td>
-    </tr>
+    <c:forEach var="product" items="${sessionScope.products}">
 
-    <tr>
-        <td>Paddlefoot - The first CD</td>
-        <td>$12.95</td>
-        <td>
-            <a class="btn"
-               href="cart?action=cart&amp;productCode=Paddlefoot01">
-                Add To Cart
-            </a>
-        </td>
-        <td>
-            <a class="btn"
-               href="download?action=checkUser&amp;productCode=Paddlefoot01">
-                Download
-            </a>
-        </td>
-    </tr>
+        <c:url var="cartUrl" value="/cart">
+            <c:param name="action" value="cart"/>
+            <c:param name="productCode" value="${product.id}"/>
+        </c:url>
 
-    <tr>
-        <td>Paddlefoot - The second CD</td>
-        <td>$14.95</td>
-        <td>
-            <a class="btn"
-               href="cart?action=cart&amp;productCode=Paddlefoot02">
-                Add To Cart
-            </a>
-        </td>
-        <td>
-            <a class="btn"
-               href="download?action=checkUser&amp;productCode=Paddlefoot02">
-                Download
-            </a>
-        </td>
-    </tr>
+        <c:url var="downloadUrl" value="/download">
+            <c:param name="action" value="checkUser"/>
+            <c:param name="productCode" value="${product.id}"/>
+        </c:url>
 
-    <tr>
-        <td>Joe Rut - Genuine Wood Grained Finish</td>
-        <td>$14.95</td>
-        <td>
-            <a class="btn"
-               href="cart?action=cart&amp;productCode=JoeRut">
-                Add To Cart
-            </a>
-        </td>
-        <td>
-            <a class="btn"
-               href="download?action=checkUser&amp;productCode=JoeRut">
-                Download
-            </a>
-        </td>
-    </tr>
+        <tr>
+            <td>
+                <c:out value="${product.description}"/>
+            </td>
+
+            <td>
+                <c:out value="${product.priceCurrencyFormat}"/>
+            </td>
+
+            <td>
+                <a class="btn" href="<c:out value='${cartUrl}'/>">
+                    Add To Cart
+                </a>
+            </td>
+
+            <td>
+                <a class="btn" href="<c:out value='${downloadUrl}'/>">
+                    Download
+                </a>
+            </td>
+        </tr>
+
+    </c:forEach>
 </table>
 
 <%@ include file="includes/footer.jsp" %>

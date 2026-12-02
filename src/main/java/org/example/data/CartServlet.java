@@ -1,3 +1,4 @@
+
 package org.example.data;
 
 import java.io.*;
@@ -21,11 +22,11 @@ public class CartServlet extends HttpServlet {
             action = "cart";
         }
 
-        String url = "/index.jsp";
+        String url = "/loadProducts";
 
         if (action.equals("shop")) {
 
-            url = "/index.jsp";
+            url = "/loadProducts";
 
         } else if (action.equals("cart") || action.equals("update")) {
 
@@ -98,7 +99,7 @@ public class CartServlet extends HttpServlet {
             HttpSession session = request.getSession();
             session.removeAttribute("cart");
 
-            url = "/index.jsp";
+            url = "/loadProducts";
         }
 
         sc.getRequestDispatcher(url).forward(request, response);

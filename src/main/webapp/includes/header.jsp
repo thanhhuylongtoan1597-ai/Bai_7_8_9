@@ -20,7 +20,7 @@
 
 <nav>
 
-    <a href="${pageContext.request.contextPath}/index.jsp">
+    <a href="${pageContext.request.contextPath}/loadProducts">
         Home
     </a>
 

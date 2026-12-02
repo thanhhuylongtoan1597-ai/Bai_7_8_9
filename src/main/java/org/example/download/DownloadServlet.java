@@ -1,3 +1,4 @@
+
 package org.example.download;
 
 import jakarta.servlet.ServletException;
@@ -9,6 +10,8 @@ import org.example.data.ProductIO;
 import org.example.util.CookieUtil;
 
 import java.io.IOException;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 
 public class DownloadServlet extends HttpServlet {
 
@@ -25,8 +28,10 @@ public class DownloadServlet extends HttpServlet {
                           HttpServletResponse response)
             throws ServletException, IOException {
 
+        request.setCharacterEncoding("UTF-8");
+
         String action = request.getParameter("action");
-        String url = "/index.jsp";
+        String url = "/loadProducts";
 
         if (action == null) {
             action = "viewAlbums";
@@ -35,7 +40,7 @@ public class DownloadServlet extends HttpServlet {
         switch (action) {
 
             case "viewAlbums":
-                url = "/index.jsp";
+                url = "/loadProducts";
                 break;
 
             case "checkUser":
@@ -70,7 +75,7 @@ public class DownloadServlet extends HttpServlet {
                 ProductIO.getProduct(productCode);
 
         if (product == null) {
-            return "/index.jsp";
+            return "/loadProducts";
         }
 
         HttpSession session = request.getSession();
@@ -100,12 +105,16 @@ public class DownloadServlet extends HttpServlet {
                 (Product) session.getAttribute("product");
 
         if (product == null) {
-            return "/index.jsp";
+            return "/loadProducts";
         }
 
-        if (email == null || email.isBlank()) {
+        if (firstName == null || firstName.isBlank()
+                || lastName == null || lastName.isBlank()
+                || email == null || email.isBlank()) {
+
             request.setAttribute("message",
-                    "Please enter your email.");
+                    "Please fill out all fields.");
+
             return "/register.jsp";
         }
 
@@ -116,12 +125,22 @@ public class DownloadServlet extends HttpServlet {
         Cookie emailCookie = new Cookie("userEmail", email);
 
         emailCookie.setMaxAge(60 * 60 * 24 * 365 * 3);
-
         emailCookie.setPath(request.getContextPath() + "/");
-
         emailCookie.setHttpOnly(true);
 
         response.addCookie(emailCookie);
+
+        String encodedFirstName = URLEncoder.encode(
+                firstName, StandardCharsets.UTF_8);
+
+        Cookie firstNameCookie =
+                new Cookie("firstName", encodedFirstName);
+
+        firstNameCookie.setMaxAge(60 * 60 * 24 * 365 * 3);
+        firstNameCookie.setPath(request.getContextPath() + "/");
+        firstNameCookie.setHttpOnly(true);
+
+        response.addCookie(firstNameCookie);
 
         return "/download.jsp";
     }
@@ -134,8 +153,14 @@ public class DownloadServlet extends HttpServlet {
         emailCookie.setMaxAge(0);
         emailCookie.setPath(request.getContextPath() + "/");
         emailCookie.setHttpOnly(true);
-
         response.addCookie(emailCookie);
+
+        Cookie firstNameCookie = new Cookie("firstName", "");
+
+        firstNameCookie.setMaxAge(0);
+        firstNameCookie.setPath(request.getContextPath() + "/");
+        firstNameCookie.setHttpOnly(true);
+        response.addCookie(firstNameCookie);
 
         HttpSession session = request.getSession(false);
 
