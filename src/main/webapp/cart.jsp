@@ -4,6 +4,7 @@
 <%@ include file="includes/header.jsp" %>
 
 <h2>Your Cart</h2>
+
 <p style="color: red;">
     <c:out value="${message}"/>
 </p>
@@ -11,6 +12,7 @@
 <c:if test="${empty cart.items}">
     <p>Your cart is empty.</p>
 </c:if>
+
 <table>
     <tr>
         <th>Quantity</th>
@@ -63,7 +65,8 @@
                     <c:param name="quantity" value="0"/>
                 </c:url>
 
-                <a href="<c:out value='${removeUrl}'/>">
+                <a class="btn"
+                   href="<c:out value='${removeUrl}'/>">
                     Remove Item
                 </a>
             </td>

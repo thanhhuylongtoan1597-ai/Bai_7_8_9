@@ -21,12 +21,14 @@
         <td>86 (the band) - True Life Songs and Pictures</td>
         <td>$14.95</td>
         <td>
-            <a href="cart?action=cart&productCode=86%20(the%20band)">
+            <a class="btn"
+               href="cart?action=cart&amp;productCode=86%20(the%20band)">
                 Add To Cart
             </a>
         </td>
         <td>
-            <a href="download?action=checkUser&productCode=86%20(the%20band)">
+            <a class="btn"
+               href="download?action=checkUser&amp;productCode=86%20(the%20band)">
                 Download
             </a>
         </td>
@@ -36,12 +38,14 @@
         <td>Paddlefoot - The first CD</td>
         <td>$12.95</td>
         <td>
-            <a href="cart?action=cart&productCode=Paddlefoot01">
+            <a class="btn"
+               href="cart?action=cart&amp;productCode=Paddlefoot01">
                 Add To Cart
             </a>
         </td>
         <td>
-            <a href="download?action=checkUser&productCode=Paddlefoot01">
+            <a class="btn"
+               href="download?action=checkUser&amp;productCode=Paddlefoot01">
                 Download
             </a>
         </td>
@@ -51,12 +55,14 @@
         <td>Paddlefoot - The second CD</td>
         <td>$14.95</td>
         <td>
-            <a href="cart?action=cart&productCode=Paddlefoot02">
+            <a class="btn"
+               href="cart?action=cart&amp;productCode=Paddlefoot02">
                 Add To Cart
             </a>
         </td>
         <td>
-            <a href="download?action=checkUser&productCode=Paddlefoot02">
+            <a class="btn"
+               href="download?action=checkUser&amp;productCode=Paddlefoot02">
                 Download
             </a>
         </td>
@@ -66,12 +72,14 @@
         <td>Joe Rut - Genuine Wood Grained Finish</td>
         <td>$14.95</td>
         <td>
-            <a href="cart?action=cart&productCode=JoeRut">
+            <a class="btn"
+               href="cart?action=cart&amp;productCode=JoeRut">
                 Add To Cart
             </a>
         </td>
         <td>
-            <a href="download?action=checkUser&productCode=JoeRut">
+            <a class="btn"
+               href="download?action=checkUser&amp;productCode=JoeRut">
                 Download
             </a>
         </td>

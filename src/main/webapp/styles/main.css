@@ -58,7 +58,8 @@ input[type="text"] {
 }
 
 input[type="submit"],
-button {
+button,
+a.btn {
     background-color: #3498db;
     color: white;
     border: none;
@@ -70,8 +71,16 @@ button {
 }
 
 input[type="submit"]:hover,
-button:hover {
+button:hover,
+a.btn:hover {
     background-color: #2980b9;
+}
+
+a.btn,
+a.btn:visited {
+    display: inline-block;
+    text-decoration: none;
+    color: white;
 }
 
 .action_btn {
@@ -79,6 +88,7 @@ button:hover {
     display: inline-block;
     margin-right: 0.5em;
 }
+
 .register-form {
     margin-top: 1em;
     margin-bottom: 1.5em;

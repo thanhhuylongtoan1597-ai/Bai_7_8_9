@@ -1,16 +1,13 @@
+
 package org.example.business;
 
-import java.io.Serializable;
+public class User {
 
-public class User implements Serializable {
     private String firstName;
     private String lastName;
     private String email;
 
     public User() {
-        firstName = "";
-        lastName = "";
-        email = "";
     }
 
     public User(String firstName, String lastName, String email) {
