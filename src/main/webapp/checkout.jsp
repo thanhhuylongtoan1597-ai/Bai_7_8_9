@@ -1,52 +1,75 @@
-<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<!doctype html>
-<html>
-<head>
-    <meta charset="utf-8">
-    <title>Murach's Java Servlet and JSP</title>
-    <link rel="stylesheet" href="styles/main.css" type="text/css"/>
-</head>
-<body>
-    <h1>Checkout</h1>
 
-    <c:if test="${empty cart.items}">
-        <p>Giỏ hàng của bạn đang trống.</p>
-    </c:if>
+<%@ include file="includes/header.jsp" %>
 
-    <c:if test="${not empty cart.items}">
-        <table>
+<h2>Checkout</h2>
+
+<c:if test="${empty cart.items}">
+    <p>Your cart is empty.</p>
+</c:if>
+
+<c:if test="${not empty cart.items}">
+
+    <table>
+        <tr>
+            <th>Quantity</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th>Amount</th>
+        </tr>
+
+        <c:forEach var="item" items="${cart.items}">
             <tr>
-                <th>Quantity</th>
-                <th>Description</th>
-                <th class="right">Price</th>
-                <th class="right">Amount</th>
+                <td>
+                    <c:out value="${item.quantity}"/>
+                </td>
+
+                <td>
+                    <c:out value="${item.product.description}"/>
+                </td>
+
+                <td class="right">
+                    <c:out value="${item.product.priceCurrencyFormat}"/>
+                </td>
+
+                <td class="right">
+                    <c:out value="${item.totalCurrencyFormat}"/>
+                </td>
             </tr>
+        </c:forEach>
 
-            <c:forEach var="item" items="${cart.items}">
-                <tr>
-                    <td><c:out value='${item.quantity}'/></td>
-                    <td><c:out value='${item.product.description}'/></td>
-                    <td class="right">${item.product.priceCurrencyFormat}</td>
-                    <td class="right">${item.totalCurrencyFormat}</td>
-                </tr>
-            </c:forEach>
+        <tr>
+            <td colspan="3" class="right">
+                <b>Total:</b>
+            </td>
 
-            <tr>
-                <td colspan="3" class="right"><b>Total:</b></td>
-                <td class="right"><b>${cart.totalAmountCurrencyFormat}</b></td>
-            </tr>
-        </table>
-    </c:if>
+            <td class="right">
+                <b>
+                    <c:out value="${cart.totalAmountCurrencyFormat}"/>
+                </b>
+            </td>
+        </tr>
+    </table>
 
-    <br>
-    <form action="cart" method="post" style="margin-bottom: 0.5em;">
-        <input type="hidden" name="action" value="shop">
-        <input type="submit" value="Continue Shopping">
-    </form>
-    <form action="cart" method="post">
-            <input type="hidden" name="action" value="cancel">
-            <input type="submit" value="Menu">
-        </form>
-</body>
-</html>
+</c:if>
+
+<br>
+
+<form action="${pageContext.request.contextPath}/cart" method="post">
+
+    <input type="hidden" name="action" value="shop">
+    <input type="submit" value="Continue Shopping">
+
+</form>
+
+<br>
+
+<form action="${pageContext.request.contextPath}/cart" method="post">
+
+    <input type="hidden" name="action" value="cancel">
+    <input type="submit" value="Menu">
+
+</form>
+
+<%@ include file="includes/footer.jsp" %>

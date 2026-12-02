@@ -37,3 +37,8 @@ build/
 
 ### Mac OS ###
 .DS_Store
+### Smart Tomcat ###
+.smarttomcat/
+
+### IntelliJ local configuration ###
+.idea/

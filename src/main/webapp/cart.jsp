@@ -1,57 +1,98 @@
-<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page contentType="text/html;charset=UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<!doctype html>
-<html>
-<head>
-    <meta charset="utf-8">
-    <title>Murach's Java Servlet and JSP</title>
-    <link rel="stylesheet" href="styles/main.css" type="text/css"/>
-</head>
-<body>
-    <h1>Your cart</h1>
-    <table>
+
+<%@ include file="includes/header.jsp" %>
+
+<h2>Your Cart</h2>
+<p style="color: red;">
+    <c:out value="${message}"/>
+</p>
+
+<c:if test="${empty cart.items}">
+    <p>Your cart is empty.</p>
+</c:if>
+<table>
+    <tr>
+        <th>Quantity</th>
+        <th>Description</th>
+        <th>Price</th>
+        <th>Amount</th>
+        <th>Action</th>
+    </tr>
+
+    <c:forEach var="item" items="${cart.items}">
+
         <tr>
-            <th>Quantity</th>
-            <th>Description</th>
-            <th class="right">Price</th>
-            <th class="right">Amount</th>
-            <th>&nbsp;</th>
+            <td>
+                <form action="cart" method="post">
+
+                    <input type="hidden"
+                           name="action" value="update">
+
+                    <input type="hidden"
+                           name="productCode"
+                           value="<c:out value='${item.product.id}'/>">
+
+                    <input type="number"
+                           name="quantity"
+                           min="0"
+                           value="<c:out value='${item.quantity}'/>">
+
+                    <input type="submit" value="Update">
+
+                </form>
+            </td>
+
+            <td>
+                <c:out value="${item.product.description}"/>
+            </td>
+
+            <td class="right">
+                <c:out value="${item.product.priceCurrencyFormat}"/>
+            </td>
+
+            <td class="right">
+                <c:out value="${item.totalCurrencyFormat}"/>
+            </td>
+
+            <td>
+                <c:url var="removeUrl" value="/cart">
+                    <c:param name="action" value="cart"/>
+                    <c:param name="productCode"
+                             value="${item.product.id}"/>
+                    <c:param name="quantity" value="0"/>
+                </c:url>
+
+                <a href="<c:out value='${removeUrl}'/>">
+                    Remove Item
+                </a>
+            </td>
         </tr>
 
-        <c:forEach var="item" items="${cart.items}">
-            <tr>
-                <td>
-                    <form action="cart" method="post">
-                        <input type="hidden" name="action" value="update">
-                        <input type="hidden" name="productCode" value="<c:out value='${item.product.id}'/>">
-                        <input type="number" name="quantity" value="<c:out value='${item.quantity}'/>" id="quantity">
-                        <input type="submit" value="Update">
-                    </form>
-                </td>
-                <td><c:out value='${item.product.description}'/></td>
-                <td class="right">${item.product.priceCurrencyFormat}</td>
-                <td class="right">${item.totalCurrencyFormat}</td>
-                <td>
-                    <form action="cart" method="post">
-                        <input type="hidden" name="productCode" value="<c:out value='${item.product.id}'/>">
-                        <input type="hidden" name="quantity" value="0">
-                        <input type="submit" value="Remove Item">
-                    </form>
-                </td>
-            </tr>
-        </c:forEach>
-    </table>
+    </c:forEach>
+</table>
 
-    <h2>To change the quantity, enter the new quantity and click on Update button</h2>
+<p>
+    To change the quantity, enter the new quantity
+    and click Update.
+</p>
 
-    <form action="cart" method="post" style="margin-bottom: 0.5em;">
-        <input type="hidden" name="action" value="shop">
-        <input type="submit" value="Continue Shopping">
-    </form>
+<form action="cart" method="post">
 
-    <form action="cart" method="post">
-        <input type="hidden" name="action" value="checkout">
-        <input type="submit" value="Checkout">
-    </form>
-</body>
-</html>
+    <input type="hidden" name="action" value="shop">
+
+    <input type="submit" value="Continue Shopping">
+
+</form>
+
+<br>
+
+<form action="cart" method="post">
+
+    <input type="hidden" name="action" value="checkout">
+
+    <input type="submit" value="Checkout">
+
+</form>
+
+<%@ include file="includes/footer.jsp" %>

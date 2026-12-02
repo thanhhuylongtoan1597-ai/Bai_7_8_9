@@ -1,0 +1,30 @@
+<%@ page contentType="text/html;charset=UTF-8" %>
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Music Store</title>
+    <link rel="stylesheet"
+          href="${pageContext.request.contextPath}/styles/main.css?v=2">
+</head>
+<body>
+
+<header>
+    <h1>Music Store</h1>
+
+    <nav>
+        <a href="${pageContext.request.contextPath}/index.jsp">
+            Home
+        </a>
+        |
+        <a href="${pageContext.request.contextPath}/cart?action=cart">
+            View Cart
+        </a>
+        |
+        <a href="${pageContext.request.contextPath}/download?action=viewCookies">
+            View All Cookies
+        </a>
+    </nav>
+</header>
+
+<hr>

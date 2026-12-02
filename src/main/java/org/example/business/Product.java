@@ -22,12 +22,20 @@ public class Product implements Serializable {
         this.price = price;
     }
 
-    public String getid() {
+    public String getId() {
         return id;
     }
 
+    public void setId(String code) {
+        this.id = code;
+    }
+
+    public String getid() {
+        return getId();
+    }
+
     public void setid(String code) {
-        this.id = id;
+        setId(code);
     }
 
     public String getDescription() {
@@ -47,7 +55,8 @@ public class Product implements Serializable {
     }
 
     public String getPriceCurrencyFormat() {
-        NumberFormat currency = NumberFormat.getCurrencyInstance(Locale.US);
+        NumberFormat currency =
+                NumberFormat.getCurrencyInstance(Locale.US);
         return currency.format(price);
     }
 }
